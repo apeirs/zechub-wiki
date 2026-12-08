@@ -11,6 +11,7 @@ import BlockTime from "./BlockTime";
 import CrosslinkTools from "./CrosslinkTools";
 import DepositCheck from "./DepositCheck";
 import FeeCalculator from "./FeeCalculator";
+import MemoInspector from "./MemoInspector";
 
 // Tab ids double as the public URL slug, e.g. /tools?tool=address-decoder.
 // Renaming one changes a shareable link, so treat them as part of the API.
@@ -20,6 +21,7 @@ type TabId =
   | "payment-request-widget"
   | "address-decoder"
   | "fee-calculator"
+  | "memo"
   | "linkability"
   | "faucet"
   | "block-time"
@@ -75,6 +77,14 @@ const TABS: Tab[] = [
     badge: "ZIP-317",
     title: "Fee Calculator",
     subtitle: "Work out a transaction's conventional fee from its inputs and outputs",
+  },
+  {
+    id: "memo",
+    label: "Memo Inspector",
+    shortLabel: "Memo",
+    badge: "ZIP-302",
+    title: "Memo Inspector",
+    subtitle: "Read a raw memo, or count the bytes in one before you send it",
   },
   {
     id: "linkability",
@@ -209,6 +219,7 @@ export default function ToolTabs() {
           {active === "payment-request-widget" && <PaymentRequestWidget />}
           {active === "address-decoder" && <AddressDecoder />}
           {active === "fee-calculator" && <FeeCalculator />}
+          {active === "memo" && <MemoInspector />}
           {active === "linkability" && <LinkabilityCheck />}
           {active === "faucet" && <Faucet />}
           {active === "block-time" && <BlockTime />}

@@ -70,6 +70,19 @@ test("the fee calculator can be linked to and prices a payment", async ({ page }
   await expect(page.getByTestId("fee-zats")).toHaveText("20,000");
 });
 
+test("the memo inspector can be linked to and reads an example", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=memo`);
+  await expect(heading(page)).toHaveText("Memo Inspector");
+
+  await page.getByRole("button", { name: "ZIP 321 payment URI" }).click();
+  await expect(page.getByTestId("memo-kind")).toHaveText("Text");
+  await expect(page.getByTestId("memo-text")).toHaveText("This is a simple memo.");
+
+  await page.getByRole("button", { name: "Write a memo" }).click();
+  await page.getByLabel("Memo text").fill("Привет");
+  await expect(page.getByTestId("memo-count")).toHaveText("12 / 512 bytes");
+});
+
 test("an unknown slug falls back to the first tool", async ({ page }) => {
   await page.goto(`${BASE}/tools?tool=not-a-real-tool`);
   await expect(heading(page)).toHaveText("ZEC ↔ Zats");
