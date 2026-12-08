@@ -6,7 +6,8 @@ import { rewriteUpgradePage } from "./upgradePage";
 // invalidate version 4 transactions. "Moving funds into Orchard gives you a pool..." was wrong today because
 // Orchard accepts no new value, and "could ever be misused" was an absolute the 2026 bug disproves.
 // Branch id and dates come from this wiki's Network Upgrades table. Every replacement must match exactly,
-// otherwise the original markdown is returned untouched.
+// otherwise the original markdown is returned untouched. An edit is skipped when the source already carries
+// its fix (the third entry, text from the corrected ZecHub/zechub page).
 const GLANCE = `| | |
 |---|---|
 | **Activated** | Mainnet block 1,687,104, May 31, 2022 (UTC) |
@@ -30,7 +31,7 @@ Unified Addresses keep working, because Ironwood uses the same receiver structur
 ## Glossary
 `;
 
-const EDITS: [string, string][] = [
+const EDITS: [string, string, string?][] = [
   ["NU5 shipped in the Electric Coin Company's zcashd v5.0.0 release.",
    "NU5 shipped in the Electric Coin Company's zcashd v5.0.0 release. zcashd has since been retired; see [Full Nodes](/zcash-tech/full-nodes)."],
   ["so there is no secret parameter that could ever be misused.", "so there is no secret parameter to misuse."],
@@ -38,12 +39,14 @@ const EDITS: [string, string][] = [
   ["Moving funds into Orchard gives you a pool that needs no trusted setup.",
    "At the time, moving funds into Orchard gave you a pool that needs no trusted setup. Orchard no longer accepts new value since Ironwood (NU6.3), so new shielded funds go to the Ironwood pool."],
   ["No. NU5 added the version 5 format, and the older version 4 format stayed valid after activation.",
-   "Not at the time. NU5 added the version 5 format, and the older version 4 format stayed valid after activation. NU7 made version 4 transactions invalid when it activated on November 6, 2026 ([ZIP 259](https://zips.z.cash/zip-0259), which deploys ZIP 2003)."],
+   "Not at the time. NU5 added the version 5 format, and the older version 4 format stayed valid after activation. NU7 made version 4 transactions invalid when it activated on November 6, 2026 ([ZIP 259](https://zips.z.cash/zip-0259), which deploys ZIP 2003).",
+   "stop working? Not at NU5."],
 ];
 
 export function rewriteNu5Guide(original: string): string {
   let text = original;
-  for (const [from, to] of EDITS) {
+  for (const [from, to, fixed] of EDITS) {
+    if (fixed && text.includes(fixed)) continue;
     if (!text.includes(from)) return original;
     text = text.replace(from, to);
   }

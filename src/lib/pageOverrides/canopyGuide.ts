@@ -3,7 +3,8 @@ import { rewriteUpgradePage } from "./upgradePage";
 // Canopy page. Updated Nov 6, 2026: the Sprout FAQ said funds in the pool could still be withdrawn. NU7 (activated
 // Nov 6, 2026, block 3,543,405) rejects version 4 transactions, the only format that can spend Sprout, so ZEC left in
 // the pool is now unspendable (CoinDesk, CoinCentral; see the Sprout page). Everything else is history and unchanged.
-// Every replacement must match exactly, otherwise the original markdown is returned untouched.
+// Every replacement must match exactly, otherwise the original markdown is returned untouched. An edit is skipped
+// when the source already carries its fix (the third entry, text from the corrected ZecHub/zechub page).
 const GLANCE = `| | |
 |---|---|
 | **Activated** | Mainnet block 1,046,400, November 18, 2020 (UTC) |
@@ -14,16 +15,19 @@ const GLANCE = `| | |
 | **Fund split** | 35% Bootstrap (ECC), 25% Zcash Foundation, 40% Major Grants |
 | **Sprout pool** | No new value can be added from this block on. Since NU7 (November 6, 2026), ZEC still in it is unspendable |`;
 
-const EDITS: [string, string][] = [
+const EDITS: [string, string, string?][] = [
   ["This is a first step toward eventually deprecating the legacy Sprout pool in favor of newer shielded pools.",
-   "This was a first step toward deprecating the legacy Sprout pool in favor of newer shielded pools. NU7 later made ZEC still in Sprout unspendable; see [Sprout](/zcash-tech/sprout)."],
+   "This was a first step toward deprecating the legacy Sprout pool in favor of newer shielded pools. NU7 later made ZEC still in Sprout unspendable; see [Sprout](/zcash-tech/sprout).",
+   "The last step came with"],
   ["Yes. You can still withdraw funds that are already in Sprout. You just cannot add new value into it after Canopy.",
-   "Not any more. After Canopy you could still withdraw funds already in Sprout, but not add new value. NU7 activated on November 6, 2026 and rejects version 4 transactions, the only format that can spend Sprout, so ZEC left in the pool is now unspendable. See [Sprout](/zcash-tech/sprout)."],
+   "Not any more. After Canopy you could still withdraw funds already in Sprout, but not add new value. NU7 activated on November 6, 2026 and rejects version 4 transactions, the only format that can spend Sprout, so ZEC left in the pool is now unspendable. See [Sprout](/zcash-tech/sprout).",
+   "Sprout pool? No, not since"],
 ];
 
 export function rewriteCanopyGuide(original: string): string {
   let text = original.replace(/\]\(\.\.\/([a-z0-9-]+\/[a-z0-9-]+)\)/g, "](/$1)");
-  for (const [from, to] of EDITS) {
+  for (const [from, to, fixed] of EDITS) {
+    if (fixed && text.includes(fixed)) continue;
     if (!text.includes(from)) return original;
     text = text.replace(from, to);
   }
