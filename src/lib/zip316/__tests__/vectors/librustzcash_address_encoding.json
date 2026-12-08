@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/zcash/librustzcash/blob/main/components/zcash_address/src/encoding.rs (tests: sapling, unified, transparent); every receiver is all-zero bytes",
+  "sapling": [
+    ["zs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpq6d8g", "mainnet"],
+    ["ztestsapling1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqfhgwqu", "testnet"]
+  ],
+  "unified_sapling_only": [
+    ["u1qpatys4zruk99pg59gcscrt7y6akvl9vrhcfyhm9yxvxz7h87q6n8cgrzzpe9zru68uq39uhmlpp5uefxu0su5uqyqfe5zp3tycn0ecl", "mainnet"],
+    ["utest10c5kutapazdnf8ztl3pu43nkfsjx89fy3uuff8tsmxm6s86j37pe7uz94z5jhkl49pqe8yz75rlsaygexk6jpaxwx0esjr8wm5ut7d5s", "testnet"]
+  ],
+  "p2pkh": [
+    ["t1Hsc1LR8yKnbbe3twRp88p6vFfC5t7DLbs", "mainnet"],
+    ["tm9iMLAuYMzJ6jtFLcA7rzUmfreGuKvr7Ma", "testnet"]
+  ],
+  "p2sh": [
+    ["t3JZcvsuaXE6ygokL4XUiZSTrQBUoPYFnXJ", "mainnet"],
+    ["t26YoyZ1iPgiMEWL4zGUm74eVWfhyDMXzY2", "testnet"]
+  ]
+}

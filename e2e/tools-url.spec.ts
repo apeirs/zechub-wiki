@@ -70,6 +70,17 @@ test("the fee calculator can be linked to and prices a payment", async ({ page }
   await expect(page.getByTestId("fee-zats")).toHaveText("20,000");
 });
 
+test("the UA builder can be linked to and rebuilds an example", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=ua-builder`);
+  await expect(heading(page)).toHaveText("Unified Address Builder");
+
+  await expect(async () => {
+    await page.getByRole("button", { name: "Try an example" }).click();
+    await expect(page.getByText("Receivers to include")).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 30_000 });
+  await expect(page.getByText("Unified address (u1)")).toBeVisible();
+});
+
 test("an unknown slug falls back to the first tool", async ({ page }) => {
   await page.goto(`${BASE}/tools?tool=not-a-real-tool`);
   await expect(heading(page)).toHaveText("ZEC ↔ Zats");
