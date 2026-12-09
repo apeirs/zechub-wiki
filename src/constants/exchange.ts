@@ -40,7 +40,7 @@ const exchanges: Exchange[] = [
     name: "Gemini",
     url: "https://gemini.com",
     pairs: "ALL/ZEC",
-    support: "Transparent | Shielded Withdrawal",
+    support: "Transparent | Shielded Deposit | Shielded Withdrawal",
     depositTime: "10 minutes",
     logo: "/content-images/Gemini-Symbol-ddd31ee98b.webp",
     altText: "Gemini Custodian Exchange Logo",
