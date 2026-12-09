@@ -44,20 +44,22 @@ function QRCode({ value, size = 176 }: { value: string; size?: number }) {
   );
 }
 
-const RECEIVER_META: Record<string, { label: string; icon: string; accent: string }> = {
-  p2pkh: { label: 'Transparent (P2PKH)', icon: '◇', accent: '#64748b' },
-  p2sh: { label: 'Script (P2SH)', icon: '◈', accent: '#6b7280' },
-  sapling: { label: 'Sapling', icon: '✦', accent: '#34d399' },
-  orchard: { label: 'Orchard', icon: '❋', accent: '#a78bfa' },
-  tex: { label: 'TEX (P2PKH wrapped)', icon: '⬡', accent: '#fb923c' },
-  full: { label: 'Full Address', icon: '⬡', accent: '#147DF6' },
+// `text` colours the label and icon. The 400 shades are too pale on the light
+// card, so light mode uses the 700 shade and dark mode keeps the accent.
+const RECEIVER_META: Record<string, { label: string; icon: string; accent: string; text: string }> = {
+  p2pkh: { label: 'Transparent (P2PKH)', icon: '◇', accent: '#64748b', text: 'text-[#64748b]' },
+  p2sh: { label: 'Script (P2SH)', icon: '◈', accent: '#6b7280', text: 'text-[#6b7280]' },
+  sapling: { label: 'Sapling', icon: '✦', accent: '#34d399', text: 'text-emerald-700 dark:text-[#34d399]' },
+  orchard: { label: 'Orchard', icon: '❋', accent: '#a78bfa', text: 'text-violet-700 dark:text-[#a78bfa]' },
+  tex: { label: 'TEX (P2PKH wrapped)', icon: '⬡', accent: '#fb923c', text: 'text-orange-700 dark:text-[#fb923c]' },
+  full: { label: 'Full Address', icon: '⬡', accent: '#147DF6', text: 'text-[#147DF6]' },
 };
 
 const INPUT_CLASS = [
   'w-full bg-zinc-50 dark:bg-[#0f1720] border border-zinc-200 dark:border-[#243040]',
   'focus:border-brand focus:ring-2 focus:ring-brand/15',
   'rounded-xl px-4 py-3.5 text-[15px] font-medium outline-none transition-all duration-200',
-  'text-zinc-900 dark:text-white placeholder-zinc-300 dark:placeholder-[#2d3e50]',
+  'text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-[#5a6a7e]',
 ].join(' ');
 
 const LABEL_CLASS =
@@ -197,13 +199,13 @@ export default function AddressDecoder() {
   };
 
   const getMeta = (key: string) =>
-    RECEIVER_META[key] || { label: key, icon: '•', accent: '#64748b' };
+    RECEIVER_META[key] || { label: key, icon: '•', accent: '#64748b', text: 'text-[#64748b]' };
 
   return (
     <div className="w-full space-y-4">
       {wasmError && (
         <div className="rounded-xl bg-amber-500/5 border border-amber-500/15 px-4 py-3.5 space-y-2.5">
-          <p className="text-[13px] text-amber-400 font-semibold">Failed to initialize WASM decoder</p>
+          <p className="text-[13px] text-amber-700 dark:text-amber-400 font-semibold">Failed to initialize WASM decoder</p>
           <p className="text-[12px] text-zinc-500 dark:text-[#5a6a7e] leading-relaxed">
             This tool requires{' '}
             <code className="text-brand dark:text-brand-soft text-[11px]">@elemental-zcash/zaddr_wasm_parser</code> to
@@ -223,7 +225,7 @@ export default function AddressDecoder() {
       {wasmReady && (
         <div className="flex items-center gap-2 ml-1">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[11px] font-mono text-emerald-400/70">WASM decoder ready</span>
+          <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400/70">WASM decoder ready</span>
         </div>
       )}
 
@@ -262,7 +264,7 @@ export default function AddressDecoder() {
 
       {error && (
         <div className="rounded-xl bg-red-500/5 border border-red-500/15 px-4 py-3">
-          <p className="text-[13px] text-red-400 font-medium">{error}</p>
+          <p className="text-[13px] text-red-600 dark:text-red-400 font-medium">{error}</p>
         </div>
       )}
 
@@ -304,13 +306,13 @@ export default function AddressDecoder() {
               >
                 <div className="flex items-center gap-3 px-4 py-3">
                   <span
-                    className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg text-base"
-                    style={{ backgroundColor: `${meta.accent}12`, color: meta.accent }}
+                    className={`flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg text-base ${meta.text}`}
+                    style={{ backgroundColor: `${meta.accent}12` }}
                   >
                     {meta.icon}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <div className="text-[13px] font-semibold" style={{ color: meta.accent }}>
+                    <div className={`text-[13px] font-semibold ${meta.text}`}>
                       {meta.label}
                     </div>
                     <div className="text-[11px] font-mono text-zinc-400 dark:text-[#3d4e60] truncate mt-0.5">

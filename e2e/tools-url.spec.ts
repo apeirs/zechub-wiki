@@ -80,3 +80,19 @@ test("the locale prefix survives a tool switch", async ({ page }) => {
   await clickTab(page, "Address Decoder", "address-decoder");
   await expect(page).toHaveURL(`${BASE}/es/tools?tool=address-decoder`);
 });
+
+test("on a phone a deep link scrolls the tab bar to the open tool", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${BASE}/tools?tool=crosslink`);
+  await expect(heading(page)).toHaveText("Crosslink tools");
+
+  const active = page.locator('button[aria-current="page"]');
+  await expect(async () => {
+    const [tabBox, barBox] = await Promise.all([
+      active.boundingBox(),
+      active.locator("..").boundingBox(),
+    ]);
+    expect(tabBox!.x).toBeGreaterThanOrEqual(barBox!.x);
+    expect(tabBox!.x + tabBox!.width).toBeLessThanOrEqual(barBox!.x + barBox!.width);
+  }).toPass({ timeout: 10_000 });
+});

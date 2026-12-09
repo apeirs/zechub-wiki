@@ -2,6 +2,7 @@
 
 import ZecToZatsConverter from "@/components/Converter/ZecToZatsConverter";
 import { useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
 import AddressDecoder from "./AddressDecoder";
 import LinkabilityCheck from "./LinkabilityCheck";
 import PaymentRequestBuilder from "./PaymentRequestBuilder";
@@ -158,11 +159,26 @@ export default function ToolTabs() {
 
   const current = TABS.find((t) => t.id === active)!;
 
+  // On narrow screens the tab bar is a horizontal scroller; bring the open
+  // tool's tab into view so a deep link doesn't land on a bar without it.
+  // Only the bar scrolls, never the page; on desktop the bar doesn't overflow.
+  const tabBarRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const bar = tabBarRef.current;
+    const tab = bar?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) return;
+    const offset = tab.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+    bar.scrollTo({
+      left: bar.scrollLeft + offset - (bar.clientWidth - tab.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [active]);
+
   return (
     <div>
       {/* Tab bar */}
       <div className="flex w-full flex-col md:flex-row gap-2 md:gap-5">
-      <div className="flex w-full shrink-0 flex-row overflow-x-auto md:w-52 md:flex-col md:overflow-visible gap-1 rounded-xl border border-slate-200 bg-slate-50/60 p-1 dark:border-white/10 dark:bg-white/[0.03] self-start">
+      <div ref={tabBarRef} className="flex w-full shrink-0 flex-row overflow-x-auto md:w-52 md:flex-col md:overflow-visible gap-1 rounded-xl border border-slate-200 bg-slate-50/60 p-1 dark:border-white/10 dark:bg-white/[0.03] self-start">
         {TABS.map((tab) => {
           const isActive = active === tab.id;
           return (
