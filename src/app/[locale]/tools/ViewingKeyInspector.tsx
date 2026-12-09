@@ -10,14 +10,14 @@ import { inspectViewingKey, ViewingKeyError, type KeyInspection } from '@/lib/zi
  * Nothing is sent over the network.
  */
 
-const ITEM_META: Record<string, { icon: string; accent: string }> = {
-  '0': { icon: '◇', accent: '#64748b' },
-  '1': { icon: '◈', accent: '#6b7280' },
-  '2': { icon: '✦', accent: '#34d399' },
-  '3': { icon: '❋', accent: '#a78bfa' },
-  '224': { icon: '⧗', accent: '#fb923c' },
-  '225': { icon: '⧗', accent: '#fb923c' },
-  null: { icon: '✦', accent: '#34d399' },
+const ITEM_META: Record<string, { icon: string; accent: string; text: string }> = {
+  '0': { icon: '◇', accent: '#64748b', text: 'text-[#64748b]' },
+  '1': { icon: '◈', accent: '#6b7280', text: 'text-[#6b7280]' },
+  '2': { icon: '✦', accent: '#34d399', text: 'text-emerald-700 dark:text-[#34d399]' },
+  '3': { icon: '❋', accent: '#a78bfa', text: 'text-violet-700 dark:text-[#a78bfa]' },
+  '224': { icon: '⧗', accent: '#fb923c', text: 'text-orange-700 dark:text-[#fb923c]' },
+  '225': { icon: '⧗', accent: '#fb923c', text: 'text-orange-700 dark:text-[#fb923c]' },
+  null: { icon: '✦', accent: '#34d399', text: 'text-emerald-700 dark:text-[#34d399]' },
 };
 
 // Official ZIP 316 test vector (zcash-test-vectors, unified_full_viewing_keys #9).
@@ -148,21 +148,21 @@ export default function ViewingKeyInspector() {
 
           <div className="space-y-2.5">
             {result.components.map((c) => {
-              const meta = ITEM_META[String(c.typecode)] ?? { icon: '•', accent: '#64748b' };
+              const meta = ITEM_META[String(c.typecode)] ?? { icon: '•', accent: '#64748b', text: 'text-[#64748b]' };
               return (
                 <div
                   key={String(c.typecode)}
                   className="flex items-start gap-3 px-4 py-3 rounded-xl border bg-zinc-50 dark:bg-[#111b27] border-zinc-200 dark:border-[#1e2d3d] hover:border-zinc-300 dark:hover:border-[#2d3e50] transition-all duration-200"
                 >
                   <span
-                    className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg text-base"
-                    style={{ backgroundColor: `${meta.accent}12`, color: meta.accent }}
+                    className={`flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg text-base ${meta.text}`}
+                    style={{ backgroundColor: `${meta.accent}12` }}
                   >
                     {meta.icon}
                   </span>
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-[13px] font-semibold" style={{ color: meta.accent }}>
+                      <span className={`text-[13px] font-semibold ${meta.text}`}>
                         {c.name}
                       </span>
                       <span className="text-[11px] font-mono text-zinc-400 dark:text-[#3d4e60]">

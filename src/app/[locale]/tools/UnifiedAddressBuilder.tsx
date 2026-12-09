@@ -20,13 +20,13 @@ import {
  * Everything runs locally; nothing is sent over the network.
  */
 
-const ITEM_META: Record<number, { icon: string; accent: string; note: string }> = {
-  0: { icon: '◇', accent: '#64748b', note: 'Public: sender, amount and this address are visible on-chain' },
-  1: { icon: '◈', accent: '#6b7280', note: 'Public: sender, amount and this address are visible on-chain' },
-  2: { icon: '✦', accent: '#34d399', note: 'Shielded: for wallets without Orchard support' },
-  3: { icon: '❋', accent: '#a78bfa', note: 'Shielded: preferred by current wallets' },
+const ITEM_META: Record<number, { icon: string; accent: string; text: string; note: string }> = {
+  0: { icon: '◇', accent: '#64748b', text: 'text-[#64748b]', note: 'Public: sender, amount and this address are visible on-chain' },
+  1: { icon: '◈', accent: '#6b7280', text: 'text-[#6b7280]', note: 'Public: sender, amount and this address are visible on-chain' },
+  2: { icon: '✦', accent: '#34d399', text: 'text-emerald-700 dark:text-[#34d399]', note: 'Shielded: for wallets without Orchard support' },
+  3: { icon: '❋', accent: '#a78bfa', text: 'text-violet-700 dark:text-[#a78bfa]', note: 'Shielded: preferred by current wallets' },
 };
-const OTHER_META = { icon: '•', accent: '#64748b', note: 'Experimental or unknown receiver type' };
+const OTHER_META = { icon: '•', accent: '#64748b', text: 'text-[#64748b]', note: 'Experimental or unknown receiver type' };
 
 // Official ZIP 316 test vector (zcash-test-vectors, unified_address #3): transparent + Sapling + Orchard.
 const EXAMPLE =
@@ -207,14 +207,14 @@ export default function UnifiedAddressBuilder() {
                       className="w-4 h-4 accent-[#147DF6] flex-shrink-0 cursor-pointer"
                     />
                     <span
-                      className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg text-base"
-                      style={{ backgroundColor: `${meta.accent}12`, color: meta.accent }}
+                      className={`flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg text-base ${meta.text}`}
+                      style={{ backgroundColor: `${meta.accent}12` }}
                     >
                       {meta.icon}
                     </span>
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="text-[13px] font-semibold" style={{ color: meta.accent }}>
+                        <span className={`text-[13px] font-semibold ${meta.text}`}>
                           {itemName(item.typecode)}
                         </span>
                         <span className="text-[11px] font-mono text-zinc-400 dark:text-[#3d4e60] truncate">
