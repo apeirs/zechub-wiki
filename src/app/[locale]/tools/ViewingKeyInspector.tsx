@@ -140,7 +140,7 @@ export default function ViewingKeyInspector() {
             }`}
           >
             <p
-              className={`text-[13px] font-medium ${result.kind === 'uivk' ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}`}
+              className={`text-[13px] font-medium ${result.kind === 'uivk' ? 'text-emerald-800 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}`}
             >
               {result.summary}
             </p>
