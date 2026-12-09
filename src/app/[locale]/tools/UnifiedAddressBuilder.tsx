@@ -258,7 +258,7 @@ export default function UnifiedAddressBuilder() {
                   className="rounded-xl border px-4 py-3 bg-emerald-500/5 border-emerald-500/20 hover:border-emerald-500/35 transition-all duration-200"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[13px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="text-[13px] font-semibold text-emerald-800 dark:text-emerald-400">
                       {o.title}
                       {inputs.includes(o.res.address) && (
                         <span className="ml-2 text-[11px] font-medium text-zinc-400 dark:text-[#5a6a7e]">same as your input</span>
