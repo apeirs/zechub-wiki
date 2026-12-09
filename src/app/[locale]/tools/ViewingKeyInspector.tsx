@@ -29,7 +29,7 @@ const INPUT_CLASS = [
   'focus:border-brand focus:ring-2 focus:ring-brand/15',
   'rounded-xl px-4 py-3.5 text-[12px] leading-5 font-mono outline-none transition-all duration-200 resize-none break-all',
   'field-sizing-content min-h-[6.5rem] max-h-96',
-  'text-zinc-900 dark:text-white placeholder-zinc-300 dark:placeholder-[#2d3e50]',
+  'text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-[#5a6a7e]',
 ].join(' ');
 
 const LABEL_CLASS =
@@ -95,7 +95,7 @@ export default function ViewingKeyInspector() {
             error.danger ? 'bg-red-500/10 border-red-500/40' : 'bg-red-500/5 border-red-500/15'
           }`}
         >
-          <p className={`text-[13px] text-red-400 ${error.danger ? 'font-bold' : 'font-medium'}`}>
+          <p className={`text-[13px] text-red-600 dark:text-red-400 ${error.danger ? 'font-bold' : 'font-medium'}`}>
             {error.danger && '⚠ '}
             {error.message}
           </p>
@@ -140,7 +140,7 @@ export default function ViewingKeyInspector() {
             }`}
           >
             <p
-              className={`text-[13px] font-medium ${result.kind === 'uivk' ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}
+              className={`text-[13px] font-medium ${result.kind === 'uivk' ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}`}
             >
               {result.summary}
             </p>
