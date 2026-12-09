@@ -19,7 +19,7 @@ const INPUT_CLASS = [
   "w-full bg-zinc-50 dark:bg-[#0f1720] border border-zinc-200 dark:border-[#243040]",
   "focus:border-[#F4B728] focus:ring-2 focus:ring-[#F4B728]/15",
   "rounded-xl px-3 py-2.5 text-[15px] outline-none transition-all duration-200",
-  "text-zinc-900 dark:text-white",
+  "text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-[#5a6a7e]",
 ].join(" ");
 
 const LABEL_CLASS =
@@ -108,7 +108,7 @@ export default function MemoInspector() {
             onClick={() => setMode(m)}
             className={`rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
               mode === m
-                ? "border-[#F4B728]/60 bg-[#F4B728]/10 text-[#F4B728]"
+                ? "border-[#F4B728]/60 bg-[#F4B728]/10 text-zinc-900 dark:text-white"
                 : "border-zinc-200 dark:border-[#243040] text-zinc-600 dark:text-[#c5d0dc] hover:border-[#F4B728]/40"
             }`}
           >
@@ -263,7 +263,7 @@ function InspectResult({ r }: { r: ReturnType<typeof inspect> }) {
         <summary className="cursor-pointer text-sm font-medium text-zinc-600 dark:text-[#c5d0dc]">All {MEMO_LEN} bytes (hex)</summary>
         <div className="mt-2">
           <Block title="" copy={toHex(r.memo)}>
-            <code className="block break-all font-mono text-xs text-zinc-700 dark:text-[#c5d0dc]">{toHex(r.memo)}</code>
+            <div className="break-all font-mono text-xs text-zinc-700 dark:text-[#c5d0dc]">{toHex(r.memo)}</div>
           </Block>
         </div>
       </details>
@@ -335,12 +335,12 @@ function EncodePanel({ text, setText, onInspect }: { text: string; setText: (v: 
         {r.kind !== "too-long" && text && r.base64url !== undefined && r.hex !== undefined && (
           <>
             <Block title="ZIP 321 memo= value (base64url)" copy={r.base64url}>
-              <code data-testid="memo-base64url" className="block break-all font-mono text-xs text-zinc-700 dark:text-[#c5d0dc]">
+              <div data-testid="memo-base64url" className="break-all font-mono text-xs text-zinc-700 dark:text-[#c5d0dc]">
                 {r.base64url}
-              </code>
+              </div>
             </Block>
             <Block title={`${MEMO_LEN}-byte memo (hex)`} copy={r.hex}>
-              <code className="block break-all font-mono text-xs text-zinc-700 dark:text-[#c5d0dc]">{r.hex}</code>
+              <div className="break-all font-mono text-xs text-zinc-700 dark:text-[#c5d0dc]">{r.hex}</div>
             </Block>
             <button type="button" onClick={() => onInspect(r.hex!)} className={BUTTON_CLASS}>
               Inspect this memo
