@@ -20,10 +20,12 @@ import {
 // These are common-case figures; exact sizes depend on field encoding.
 const V5_BASE_BYTES = 1900; // typical Orchard-only v5 tx
 const V6_HEADER_OVERHEAD = 24; // tx version + extra fields
-const MEMO_BUNDLE_BYTES = 320; // 256B padded bundle + ~64B framing
+// ZIP 231 requires an even number of 272-byte memo chunks, minimum 2, when the tx has shielded
+// outputs: 2 x 272 = 544 B, plus fAllPruned (1) + nonceOrHash (32) + nMemoChunks (1) + pruned flags (1).
+const MEMO_BUNDLE_BYTES = 2 * 272 + 1 + 32 + 1 + 1; // 579
 const ZSA_ACTION_BYTES = 612; // per ZSA OrchardZSA action group (PR comment)
 const ISSUANCE_BUNDLE_BYTES = 480; // typical issuance action + signature
-const BURN_BYTES = 96; // per asset_id burn record
+const BURN_BYTES = 40; // ZIP 230 AssetBurn: AssetBase (32) + valueBurn (8)
 const TODAY_TX_VOL = 8000;
 
 export default function Sandbox230() {
@@ -55,7 +57,7 @@ export default function Sandbox230() {
         items={[
           { value: "~1.9 KB", caption: "typical v5 Orchard tx" },
           { value: "612 B", caption: "per ZSA action" },
-          { value: "~320 B", caption: "memo bundle (padded)" },
+          { value: "~579 B", caption: "memo bundle (2-chunk minimum)" },
           { value: "~480 B", caption: "issuance bundle" },
         ]}
       />
@@ -77,7 +79,7 @@ export default function Sandbox230() {
             <SbCard title="Optional features">
               <Toggle
                 label="Memo bundle (ZIP 231)"
-                help="Adds a memo bundle field. Padded to bucket size ~320 B."
+                help="Adds a memo bundle field. Minimum bundle is 2 padded 272 B chunks, ~579 B."
                 value={memoBundle}
                 onChange={setMemoBundle}
               />
@@ -89,7 +91,7 @@ export default function Sandbox230() {
               />
               <Toggle
                 label="Asset burn (ZIP 226)"
-                help="Adds burn record(s). ~96 B per burned asset."
+                help="Adds burn record(s). 40 B per burned asset (32 B AssetBase + 8 B amount)."
                 value={burn}
                 onChange={setBurn}
               />
@@ -165,7 +167,7 @@ export default function Sandbox230() {
             <Assumptions
               items={[
                 <>
-                  <strong>Byte estimates from drafts:</strong> v5 base ≈ 1.9 KB; v6 header overhead ≈ 24 B; ZSA action ≈ 612 B (PR comment); issuance bundle ≈ 480 B; burn record ≈ 96 B; memo bundle ≈ 320 B (256 B padded payload + framing).
+                  <strong>Byte estimates from drafts:</strong> v5 base ≈ 1.9 KB; v6 header overhead ≈ 24 B; ZSA action ≈ 612 B (PR comment); issuance bundle ≈ 480 B; burn record = 40 B; memo bundle ≈ 579 B (2 x 272 B chunks, the ZIP 231 minimum, + 35 B framing).
                 </>,
                 <>
                   <strong>v5 baseline assumes a typical Orchard-only shielded send.</strong> Multi-action shielded txs are larger; we don't vary v5 here because it's the baseline of comparison.
