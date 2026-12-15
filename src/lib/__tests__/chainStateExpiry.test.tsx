@@ -2,7 +2,7 @@ import React, { type ReactElement } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ChainStatePage from "@/components/Charts/Zcash/ChainState/ChainStatePage";
-import { topExpiryDeltas } from "@/lib/chart/chainState";
+import { topExpiryDeltas, coinbaseLookupHeight } from "@/lib/chart/chainState";
 
 jest.mock("@/lib/chart/chainState", () => {
   const actual = jest.requireActual("@/lib/chart/chainState");
@@ -111,5 +111,18 @@ describe("Chain State page", () => {
       .mocked(topExpiryDeltas)
       .mock.calls.filter(([h]) => h === histogram);
     expect(ranked).toHaveLength(1);
+  });
+});
+
+describe("coinbaseLookupHeight", () => {
+  it("accepts plain decimal heights", () => {
+    expect(coinbaseLookupHeight(" 3540014 ")).toBe(3540014);
+    expect(coinbaseLookupHeight("0")).toBe(0);
+  });
+
+  it("rejects values that Number() would turn into a height", () => {
+    for (const bad of ["", "1.5", "1e3", "0x10", "-5", "abc"]) {
+      expect(coinbaseLookupHeight(bad)).toBeNull();
+    }
   });
 });

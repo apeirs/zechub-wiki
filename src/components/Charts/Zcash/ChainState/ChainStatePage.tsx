@@ -13,7 +13,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { topExpiryDeltas } from "@/lib/chart/chainState";
+import { topExpiryDeltas, coinbaseLookupHeight } from "@/lib/chart/chainState";
 const DATA_URL = "/data/zcash/chain-state/results.json";
 type Day = {
   day: number;
@@ -413,8 +413,10 @@ export default function ChainStatePage() {
 
   const lookupResult = (() => {
     if (lookupQuery === null) return null;
-    const h = Number(lookupQuery.trim());
-    if (!lookupQuery.trim() || !Number.isFinite(h) || h < 0) return null;
+    const h = coinbaseLookupHeight(lookupQuery);
+    if (h === null) return null;
+    const scannedEnd = data.per_day?.length ? data.per_day[data.per_day.length - 1].end : 0;
+    if (h > scannedEnd) return { type: "outside", pools: [], height: h };
     const rec = shieldedCb.find((r) => r.height === h);
     if (rec) {
       const pools: string[] = [];
@@ -814,6 +816,8 @@ export default function ChainStatePage() {
                     ))}
                   </ul>
                 </>
+              ) : lookupResult.type === "outside" ? (
+                <div className="text-slate-500">Past the last scanned block ({rangeEnd.toLocaleString()}); no data.</div>
               ) : (
                 <div className="text-slate-500">Transparent coinbase (no shielded outputs)</div>
               )}

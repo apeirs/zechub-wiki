@@ -20,3 +20,12 @@ export function topExpiryDeltas(
   const rest = entries.slice(limit).reduce((sum, e) => sum + e.count, 0);
   return rest > 0 ? [...top, { delta: "other", count: rest }] : top;
 }
+
+/**
+ * A block height typed into the coinbase lookup: plain decimal digits only.
+ * Number() alone accepts "1.5", "1e3" and "0x10", none of which is a height.
+ */
+export function coinbaseLookupHeight(input: string): number | null {
+  const t = input.trim();
+  return /^\d{1,9}$/.test(t) ? Number(t) : null;
+}
