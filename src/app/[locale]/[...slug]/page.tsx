@@ -5985,9 +5985,15 @@ export async function generateMetadata({
   // prefix in the canonical URL (matches localePrefix: "as-needed").
   const localePrefix = locale && locale !== "en" ? `/${locale}` : "";
   const path = `/${slug.join("/")}`;
-  const canonicalUrl = `https://zechub.wiki${localePrefix}${path}`;
   const availableLocales = await localesForPath(path);
   const alternates = buildAlternates(path, locale, availableLocales);
+  // og:url must agree with <link rel="canonical">: a locale without a
+  // translation of this page canonicalizes to the English URL, so its og:url
+  // must not claim the locale-prefixed fallback URL.
+  const canonicalUrl =
+    typeof alternates?.canonical === "string"
+      ? alternates.canonical
+      : `https://zechub.wiki${localePrefix}${path}`;
 
   if (slug.length === 0) {
     return genMetadata({
