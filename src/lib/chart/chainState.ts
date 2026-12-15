@@ -20,3 +20,14 @@ export function topExpiryDeltas(
   const rest = entries.slice(limit).reduce((sum, e) => sum + e.count, 0);
   return rest > 0 ? [...top, { delta: "other", count: rest }] : top;
 }
+
+/**
+ * Left edge of a zoom preset that covers the last `windows` report windows.
+ * Report windows are one day each but hold 576, 1,152 or 3,456 blocks
+ * depending on the era, so a preset is counted in windows, not blocks, and
+ * ends at the newest window rather than at the middle of the chain.
+ */
+export function zoomPresetStart(days: { start: number }[], windows: number): number {
+  if (!days.length) return 0;
+  return days[Math.max(0, days.length - windows)].start;
+}

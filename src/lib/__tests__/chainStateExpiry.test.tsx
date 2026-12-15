@@ -2,7 +2,7 @@ import React, { type ReactElement } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ChainStatePage from "@/components/Charts/Zcash/ChainState/ChainStatePage";
-import { topExpiryDeltas } from "@/lib/chart/chainState";
+import { topExpiryDeltas, zoomPresetStart } from "@/lib/chart/chainState";
 
 jest.mock("@/lib/chart/chainState", () => {
   const actual = jest.requireActual("@/lib/chart/chainState");
@@ -111,5 +111,23 @@ describe("Chain State page", () => {
       .mocked(topExpiryDeltas)
       .mock.calls.filter(([h]) => h === histogram);
     expect(ranked).toHaveLength(1);
+  });
+});
+
+describe("zoomPresetStart", () => {
+  // 10 daily windows of 3,456 blocks each, newest last.
+  const days = Array.from({ length: 10 }, (_, i) => ({ start: 3_500_000 + i * 3_456 }));
+
+  it("starts at the newest window for a one-window preset", () => {
+    expect(zoomPresetStart(days, 1)).toBe(days[9].start);
+  });
+
+  it("covers the last N windows, not the middle of the chain", () => {
+    expect(zoomPresetStart(days, 7)).toBe(days[3].start);
+  });
+
+  it("falls back to the first window when there are fewer windows than asked", () => {
+    expect(zoomPresetStart(days, 365)).toBe(days[0].start);
+    expect(zoomPresetStart([], 7)).toBe(0);
   });
 });
