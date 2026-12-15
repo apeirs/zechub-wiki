@@ -4,12 +4,18 @@ import type { ReactNode } from "react";
 
 // ---------- Mainnet issuance snapshot ----------
 // 10.5M ZEC were issued by the first halving and 5.25M more by the second
-// (block 2,726,400); since then each block issues 1.5625 ZEC.
-export const SNAPSHOT_HEIGHT = 3_502_000; // 30 September 2026
-export const SNAPSHOT_LABEL = "30 Sep 2026";
+// (block 2,726,400); from there until NU7 each block issued 1.5625 ZEC (75 s).
+// NU7 (ZIP 218; mainnet activation height per ZIP 259) cut block spacing to 25 s:
+// BlockSubsidy = floor(MaxBlockSubsidy / (6 * 2^Halving)) = 52,083,333 zats, and
+// PostNU7HalvingInterval = 5,040,000 blocks. The snapshot is the NU7 activation block.
+export const SNAPSHOT_HEIGHT = 3_543_405; // NU7 activation, 6 Nov 2026
+export const SNAPSHOT_LABEL = "6 Nov 2026";
 export const SECOND_HALVING_HEIGHT = 2_726_400;
-export const NEXT_HALVING_HEIGHT = 4_406_400;
-export const BLOCK_SUBSIDY_ZEC = 1.5625;
+export const NEXT_HALVING_HEIGHT = 6_132_390; // ZIP 218 Halving() = 3 (third halving)
+export const BLOCK_SUBSIDY_ZEC = 1.5625; // per block before NU7
+export const POST_NU7_SUBSIDY_ZEC = 0.52083333; // floor(156250000 / 3) zats
+export const POST_NU7_HALVING_INTERVAL = 5_040_000; // blocks, ~4 years at 25 s
+export const POST_NU7_BLOCKS_PER_YEAR = 1_261_440; // 25 s blocks, 365-day year
 export const MAX_MONEY_ZEC = 21_000_000;
 export const ISSUED_NOW_ZEC =
   15_750_000 + (SNAPSHOT_HEIGHT - SECOND_HALVING_HEIGHT) * BLOCK_SUBSIDY_ZEC;

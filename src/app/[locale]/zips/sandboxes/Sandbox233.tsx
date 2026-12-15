@@ -53,7 +53,7 @@ const SCENARIOS: Scenario[] = [
 const ISSUED_NOW = ISSUED_NOW_ZEC;
 const MAX_MONEY = MAX_MONEY_ZEC;
 const REMAINING = MAX_MONEY - ISSUED_NOW;
-// Approximate annual issuance at post-NU6 subsidy: 1.5625 ZEC × 420,480 blocks ≈ 657k ZEC/yr
+// Approximate annual issuance at the post-NU7 subsidy: 0.52083333 ZEC × 1,261,440 blocks ≈ 657k ZEC/yr
 const ANNUAL_ISSUANCE_NOW = 657_000;
 
 export default function Sandbox233() {
@@ -191,7 +191,7 @@ export default function Sandbox233() {
                   <strong>Scenario calibration:</strong> percentages are fractions of <em>current</em> annual issuance (~657k ZEC/yr). The "Conservative" scenario assumes ~0.5% of issuance is burned; "ETH-comparable" assumes 25%.
                 </>,
                 <>
-                  <strong>Annual issuance held constant:</strong> we use the current post-NU6 rate. In reality issuance declines over time (under either ZIP 234 or today's halvings), which we don't model here.
+                  <strong>Annual issuance held constant:</strong> we use the current post-NU7 rate. In reality issuance declines over time (under either ZIP 234 or today's halvings), which we don't model here.
                 </>,
                 <>
                   <strong>No price effect:</strong> ZEC denominated. Whether the burn meaningfully affects price depends on demand-side factors not modelled.
