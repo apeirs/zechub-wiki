@@ -1,4 +1,8 @@
 import { Wrench } from 'lucide-react'
+import type { Metadata } from 'next'
+import { genMetadata, getBanner } from '@/lib/helpers'
+import { buildAlternatesAllLocales } from '@/lib/localeCoverage'
+import { routing } from '@/i18n/routing'
 import ToolTabs from './ToolTabs'
 
 // Which tool is open comes from `?tool=`, so this page can't be prerendered as
@@ -6,15 +10,24 @@ import ToolTabs from './ToolTabs'
 // on the right tool instead of flipping to it after hydration.
 export const dynamic = 'force-dynamic'
 
-export const metadata = {
-  title: 'Zcash Developer Tools | ZecHub',
-  description:
-    'ZEC/Zats converter, ZIP-321 payment request builder, unified address decoder, and ZIP-317 fee calculator.',
-  openGraph: {
-    title: 'Zcash Developer Tools',
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const localePrefix =
+    locale && locale !== routing.defaultLocale ? `/${locale}` : ''
+
+  return genMetadata({
+    title: 'Zcash Developer Tools | ZecHub',
     description:
-      'Convert ZEC ↔ Zats, build ZIP-321 payment URIs, and decode unified addresses.',
-  },
+      'ZEC/Zats converter, ZIP-321 payment request builder, unified address decoder, and ZIP-317 fee calculator.',
+    url: `https://zechub.wiki${localePrefix}/tools`,
+    image: getBanner('tools') || '/content-banners/bannertech.jpg',
+    locale,
+    alternates: buildAlternatesAllLocales('/tools', locale),
+  })
 }
 
 export default function ToolsPage() {
