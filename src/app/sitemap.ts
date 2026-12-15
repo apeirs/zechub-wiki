@@ -29,12 +29,48 @@ const normalizeInternalPath = (
   return trimmed === "" ? "/" : trimmed;
 };
 
-// Explicitly include important application/global routes that may not appear
-// in the menu-titles manifest or SITE_LINKS.
-const GLOBAL_ROUTES = [
+// App routes whose pages render for every shipped locale and declare the full
+// canonical + hreflang cluster in <head> (buildAlternatesAllLocales). They have
+// no menu-titles manifest entry, so the manifest loop never sees them; list them
+// here so the sitemap emits one <url> per locale with the same reciprocal set.
+const ALL_LOCALE_ROUTES = [
   "/privacy",
-  "/zcash-organizations/brand",
+  "/dashboard",
+  "/developers",
+  "/developers/quick-start",
+  "/donation",
+  "/dex",
+  "/payment-processors",
+  "/sitemap",
+  "/wallets",
+  "/explore",
+  "/map",
+  "/network",
+  "/omniflix",
+  "/arborist-calls",
+  "/governance-howto",
+  "/visual-identity",
+  "/zips-grants",
+  "/zechub-tutorials",
+  "/zcash-projects",
+  "/zcash-evolution",
+  "/zcash-payment-uri",
+  "/zcash-global-ambassadors",
+  "/zcash-pool-visualizer",
+  "/zcash-infrastructure-visualizer",
+  "/zksnark-proof-visualizer",
+  "/visualizer/zcash-key",
+  "/visualizer/hash-function",
+  "/visualizer/consensus",
+  "/zcash-community/building",
+  "/zcash-community/building/event",
+  "/zcash-community/building/funding",
+  "/zcash-community/building/mentoring",
+  "/zcash-community/building/progression",
+  "/zcash-community/building/proposals",
+  "/zcash-community/building/reporting",
   "/zcash-community/community-projects",
+  "/zcash-organizations/brand",
   "/using-zcash/blockchain-explorers",
 ];
 
@@ -143,8 +179,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * sitemap.
    */
 
-  for (const path of GLOBAL_ROUTES) {
-    pushEntry(path);
+  for (const path of ALL_LOCALE_ROUTES) {
+    const languages: Record<string, string> = {};
+    for (const locale of routing.locales) languages[locale] = toUrl(locale, path);
+    pushEntry(path, languages);
   }
 
   /*
@@ -257,7 +295,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    */
 
   console.log(
-    `[sitemap] generated ${entries.length} urls (manifest pages: ${manifestPageCount}, site-links: ${siteLinkCount}, global routes: ${GLOBAL_ROUTES.length}).`,
+    `[sitemap] generated ${entries.length} urls (manifest pages: ${manifestPageCount}, site-links: ${siteLinkCount}, global routes: ${ALL_LOCALE_ROUTES.length}).`,
   );
 
   return entries;
