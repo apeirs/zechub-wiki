@@ -6,6 +6,7 @@ export function detectZcashNetwork(addr: string): ZcashNetwork {
   // Testnet
   if (
     addr.startsWith("tm") ||
+    addr.startsWith("t2") ||
     addr.startsWith("utest1") ||
     addr.startsWith("ztestsapling") ||
     addr.startsWith("textest1")

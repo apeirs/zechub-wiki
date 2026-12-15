@@ -430,3 +430,20 @@ describe("ZIP-321 recipient addresses pasted with surrounding whitespace", () =>
     );
   });
 });
+
+describe("testnet P2SH (t2) addresses", () => {
+  const t2 = "t26YqBabLj2kpZUPd3xCBhVHucMSV83GWSw";
+
+  it("is classified as transparent, not shielded", () => {
+    expect(isTransparentAddress(t2)).toBe(true);
+    expect(isShieldedAddress(t2)).toBe(false);
+  });
+
+  it("rejects memos like every other transparent address (ZIP 321)", () => {
+    expect(() => encodeZip321Memo("hi", t2)).toThrow(
+      "Memos are not supported for transparent addresses",
+    );
+    expect(validateZip321Payment({ address: t2, memo: "hi" }).valid).toBe(false);
+    expect(() => buildZip321Uri([{ address: t2, amount: "1", memo: "hi" }])).toThrow();
+  });
+});

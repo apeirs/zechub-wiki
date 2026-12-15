@@ -8,7 +8,7 @@
  * - Rejection of negative amounts, zero amounts, and amounts exceeding max supply (21,000,000 ZEC).
  * - Base64url memo encoding without '=' padding.
  * - Strict 512-byte UTF-8 memo length limit.
- * - Rejection of memos attached to transparent addresses (t1, t3, tm).
+ * - Rejection of memos attached to transparent addresses (t1, t3, tm, t2).
  * - Single-recipient and multi-recipient (indexed) payment request generation and parsing.
  * - RFC 3986 percent-encoding of values (a space is "%20"; "+" is a literal plus sign).
  * - Parsing rejects repeated parameters, malformed indexes and unsupported `req-` parameters.
@@ -27,7 +27,7 @@ export interface Zip321PaymentItem {
 }
 
 /**
- * Checks if a Zcash address is transparent (t1, t3, tm) or TEX (ZIP-320).
+ * Checks if a Zcash address is transparent (t1, t3, tm, t2) or TEX (ZIP-320).
  */
 export function isTransparentAddress(address: string): boolean {
   if (!address) return false;
@@ -36,6 +36,7 @@ export function isTransparentAddress(address: string): boolean {
     trimmed.startsWith("t1") ||
     trimmed.startsWith("t3") ||
     trimmed.startsWith("tm") ||
+    trimmed.startsWith("t2") ||
     trimmed.startsWith("tex1") ||
     trimmed.startsWith("textest1")
   );

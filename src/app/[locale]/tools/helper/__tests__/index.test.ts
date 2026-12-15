@@ -49,6 +49,13 @@ describe("detectZcashNetwork", () => {
     );
   });
 
+  it("detects testnet P2SH (t2) transparent addresses", () => {
+    // Testnet P2SH uses version bytes 0x1C 0xBA (protocol spec 5.6.1.1), "t2".
+    expect(detectZcashNetwork("t26YqBabLj2kpZUPd3xCBhVHucMSV83GWSw")).toBe(
+      "testnet",
+    );
+  });
+
   it("returns unknown for unrecognized or empty input", () => {
     expect(detectZcashNetwork("")).toBe("unknown");
     expect(detectZcashNetwork("not-a-zcash-address")).toBe("unknown");
