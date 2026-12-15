@@ -44,7 +44,10 @@ export const HalvingMeter = (props: HalvingMeterProps) => {
   const [unavailable, setUnavailable] = useState(false);
 
   const previousHalvingBlock = 2726400; // Block 2726400 (Nov 28, 2024)
-  const nextHalvingBlock = 4406400;     // Block 4406400 (estimated Nov 28, 2028)
+  // Third halving: ZIP 218 Halving(height) after NU7 (activated at block 3543405) gives
+  // 3543405 + (3 - NU7Adjustment) * 5040000 = 6132390. 4406400 was the 75-second schedule.
+  const nextHalvingBlock = 6132390;     // Block 6132390 (estimated Nov 2028)
+  const targetSpacingSecs = 25;         // PostNU7PoWTargetSpacing (ZIP 218)
 
   // Fetch data once on mount
   useEffect(() => {
@@ -61,7 +64,7 @@ export const HalvingMeter = (props: HalvingMeterProps) => {
         setCurrentBlock(blocks);
         setBlocksToHalving(remaining);
         
-        const secsToHalving = remaining * 75;
+        const secsToHalving = remaining * targetSpacingSecs;
         const cntDownDate = new Date().getTime() + secsToHalving * 1000;
         
         setCountDownDate(cntDownDate);
