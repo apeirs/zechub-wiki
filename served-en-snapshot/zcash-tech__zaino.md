@@ -10,7 +10,7 @@
 * **Zaino** indexes Zebra's chain data and exposes client-facing APIs.
 * **Zallet** is the wallet component in the Z3 stack. In the default Z3 setup, Zallet talks to Zebra directly and does not require the standalone Zaino service.
 * The standalone Zaino service is useful when operators need a lightwalletd-compatible gRPC endpoint, a JSON-RPC proxy, or infrastructure for light wallets, explorers, faucets, and similar services.
-* Zaino added Ironwood (NU6.3) support in version 0.6.0. NU7 is not mentioned in its release notes, so check the latest release before running it.
+* Since NU8 (Mainnet block 3,685,000), Zaino needs version 0.12.0 or later to follow the chain. Upgrade Zebra or Zakura first.
 
 ## Core Explanation
 
@@ -47,15 +47,17 @@ This makes Zaino especially relevant for wallet backends, public infrastructure 
 
 ### Release status
 
-The Zaino team publishes release announcements on the [Zcash Community Forum](https://forum.zcashcommunity.com/t/zainod-release-announcements/55845). The ones relevant to network upgrades:
+Since 0.11.0, Zaino is released from its new home at Umbriel Systems, [umbriel-sys/zaino](https://github.com/umbriel-sys/zaino/releases). Earlier versions came from Zingo Labs, which announced them on the [Zcash Community Forum](https://forum.zcashcommunity.com/t/zainod-release-announcements/55845). The releases relevant to network upgrades:
 
 | Version | Date | Relevant change |
 |---|---|---|
 | 0.4.0 | June 18, 2026 | NU6.2 support, announced as full parity with lightwalletd |
 | 0.6.0 | July 13, 2026 | Full Ironwood (NU6.3) support, built on Zebra 6.0.0. Operators had to upgrade before block 3,428,143 |
 | 0.8.0 | August 14, 2026 | Mempool upgrade with vulnerability mitigations |
+| 0.11.0 | December 4, 2026 | NU7 and Zebra 7 support |
+| 0.12.0 | December 16, 2026 | NU8 support. Needs zebrad 8.0.0 or Zakura 1.10.0, or later |
 
-None of the announcements mentions NU7. Check the latest release on GitHub before running Zaino across a network upgrade.
+NU8 activated on Mainnet at block 3,685,000, so run 0.12.0 or later. Version 0.11 keeps running and answering after that block, but its chain stops at the block before. Upgrade the validator first, then Zaino. The [0.12.0 release notes](https://github.com/umbriel-sys/zaino/releases/tag/zainod-0.12.0) have the steps.
 
 ## Zaino and lightwalletd
 
