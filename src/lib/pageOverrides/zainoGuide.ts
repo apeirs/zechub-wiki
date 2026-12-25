@@ -1,6 +1,7 @@
 // Update of the Zaino page (checked 6 Nov 2026 against the Zaino README (github.com/zingolabs/zaino) and the Z3 README
 // (github.com/ZcashFoundation/z3)). Verified there: Zaino indexes finalized chain, best chain and mempool from Zebra;
-// Zallet embeds Zaino's libraries and connects to Zebra JSON-RPC, so the default Z3 stack does not need standalone Zaino;
+// the default Z3 stack does not need standalone Zaino. Zallet dropped its Zaino backend in 0.1.0-beta.4 and reads Zebra's state (Zallet's
+// CHANGELOG.md and backends/zebra at v0.1.0-beta.5, checked 26 Dec 2026). Z3 still pins the older beta.1 with embedded Zaino libraries;
 // the indexer Compose profile starts Zaino (mainnet ports 8137 gRPC, 8237 JSON-RPC); JSON-RPC has no transport encryption
 // and public binds are rejected unless a build feature is set; gRPC may bind publicly only with TLS; the optional
 // metrics/admin listener is unauthenticated. The READMEs do not mention Ironwood, so the Ironwood status comes from the Zainod release announcements
@@ -18,7 +19,7 @@ const EDITS: Array<[string, string]> = [
   ],
   [
     "In the default Z3 deployment, Zebra and Zallet run together. Zallet reaches Zebra directly, so an operator running only a local wallet stack does not need to start the standalone Zaino service.",
-    "In the default Z3 deployment, Zebra and Zallet run together. Zallet embeds Zaino's indexer libraries and connects to Zebra's JSON-RPC, so an operator running only a local wallet stack does not need the standalone Zaino service. See [Z3 Stack](/zcash-tech/z3-stack) and [Zallet](/zcash-tech/zallet).",
+    "In the default Z3 deployment, Zebra and Zallet run together. Zallet gets its chain data from Zebra, so an operator running only a local wallet stack does not need the standalone Zaino service. Since 0.1.0-beta.4, Zallet reads Zebra's state database directly and also uses Zebra's RPC. Versions up to 0.1.0-beta.3 had a Zaino backend, which embedded Zaino's indexer libraries. See [Z3 Stack](/zcash-tech/z3-stack) for the Zallet version Z3 pins, and [Zallet](/zcash-tech/zallet).",
   ],
   [
     "lightwalletd is the original light wallet server. Zaino is the Rust-based successor path for this role.",

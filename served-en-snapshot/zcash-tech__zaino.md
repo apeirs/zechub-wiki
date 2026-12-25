@@ -35,7 +35,7 @@ Zaino provides functionality for light clients, full clients or wallets, and blo
 
 The current Z3 stack is built around Zebra, Zallet, and optional Zaino.
 
-In the default Z3 deployment, Zebra and Zallet run together. Zallet embeds Zaino's indexer libraries and connects to Zebra's JSON-RPC, so an operator running only a local wallet stack does not need the standalone Zaino service. See [Z3 Stack](/zcash-tech/z3-stack) and [Zallet](/zcash-tech/zallet).
+In the default Z3 deployment, Zebra and Zallet run together. Zallet gets its chain data from Zebra, so an operator running only a local wallet stack does not need the standalone Zaino service. Since 0.1.0-beta.4, Zallet reads Zebra's state database directly and also uses Zebra's RPC. Versions up to 0.1.0-beta.3 had a Zaino backend, which embedded Zaino's indexer libraries. See [Z3 Stack](/zcash-tech/z3-stack) for the Zallet version Z3 pins, and [Zallet](/zcash-tech/zallet).
 
 Zaino is added when the operator wants to serve external clients. In Z3, it runs behind the `indexer` Compose profile and adds:
 
