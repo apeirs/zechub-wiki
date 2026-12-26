@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { coinbaseLookupHeight, splitExpiry } from "@/lib/chart/chainStateValues";
 import {
   LineChart,
   Line,
@@ -120,7 +121,7 @@ const INFO: Record<string, { title: string; body: string }> = {
   },
   expiry: {
     title: "Expiry",
-    body: "Transactions with expiry height 0 (no expiry) vs nonzero. Expiry 0 is a fingerprint: the transaction never expires. A high zero fraction means many transactions were built without an expiry.",
+    body: "Transactions with expiry height 0 (no expiry) vs nonzero. Expiry 0 is a fingerprint: the transaction never expires. A high zero fraction means many transactions were built without an expiry. Pre-Overwinter (v1 and v2) transactions have no expiry field and are counted separately.",
   },
   expiry_delta: {
     title: "Expiry delta",
@@ -260,7 +261,8 @@ export default function ChainStatePage() {
   const zoomStart = zoomFits ? clampedStart : boundStart;
   const zoomEnd = zoomFits ? clampedEnd : boundEnd;
   // logScale forced off for certain charts — derive it
-  const logScale = (chartId === "shielded_cb" || chartId === "nsm") ? false : logScaleState;
+  // (value balances can be negative, which a log axis cannot show)
+  const logScale = (chartId === "shielded_cb" || chartId === "nsm" || chartId === "value") ? false : logScaleState;
   // Once per dataset: the histogram is large enough that ranking it on every
   // render stalled each zoom drag step, legend click and chart switch.
   const expiryChart = useMemo(
@@ -268,6 +270,8 @@ export default function ChainStatePage() {
     [data],
   );
   if (!data) return <div className="p-4 text-slate-300">Loading chain stats…</div>;
+  const expiryTotals = splitExpiry(data.expiry, data.types);
+  const withExpiryField = expiryTotals.zero + data.expiry.nonzero;
   const days = chartId === "nsm"
     ? (data.per_day || []).filter((d) => d.end >= NU7_HEIGHT)
     : (data.per_day || []);
@@ -352,9 +356,9 @@ export default function ChainStatePage() {
     nonzero_lock: n(d.locktime?.nonzero),
     zero_lock: n(d.locktime?.zero),
     high_seq: n(d.locktime?.high_sequence),
-    zero_expiry: n(d.expiry?.zero),
+    zero_expiry: splitExpiry(d.expiry, d.types).zero,
     nonzero_expiry: n(d.expiry?.nonzero),
-    pre_overwinter: n(d.expiry?.pre_overwinter),
+    pre_overwinter: splitExpiry(d.expiry, d.types).preOverwinter,
     transparent_spends: n(d.spends?.outpoint_hits),
     sapling_spends_idx: n(d.spends?.sapling_nullifier_hits),
     orchard_spends: n(d.spends?.orchard_nullifier_hits),
@@ -409,8 +413,9 @@ export default function ChainStatePage() {
 
   const lookupResult = (() => {
     if (lookupQuery === null) return null;
-    const h = Number(lookupQuery.trim());
-    if (!lookupQuery.trim() || !Number.isFinite(h) || h < 0) return null;
+    const h = coinbaseLookupHeight(lookupQuery);
+    if (h === null) return null;
+    if (h > rangeEnd) return { type: "outside", pools: [], height: h };
     const rec = shieldedCb.find((r) => r.height === h);
     if (rec) {
       const pools: string[] = [];
@@ -696,10 +701,10 @@ export default function ChainStatePage() {
         )}
         {active.group === "expiry" && (
           <>
-            <Stat label="Zero expiry" value={data.expiry.zero.toLocaleString()} accent="#94a3b8" />
+            <Stat label="Zero expiry" value={expiryTotals.zero.toLocaleString()} accent="#94a3b8" />
             <Stat label="Nonzero expiry" value={data.expiry.nonzero.toLocaleString()} accent="#3b82f6" />
-            <Stat label="Pre-Overwinter" value={data.expiry.pre_overwinter.toLocaleString()} accent="#64748b" />
-            <Stat label="Zero fraction" value={data.expiry.zero_fraction.toFixed(4)} accent="#94a3b8" />
+            <Stat label="Pre-Overwinter" value={expiryTotals.preOverwinter.toLocaleString()} accent="#64748b" />
+            <Stat label="Zero fraction" value={(withExpiryField ? expiryTotals.zero / withExpiryField : 0).toFixed(4)} accent="#94a3b8" />
           </>
         )}
         {active.group === "shielded" && (
@@ -818,6 +823,8 @@ export default function ChainStatePage() {
                     ))}
                   </ul>
                 </>
+              ) : lookupResult.type === "outside" ? (
+                <div className="text-slate-500">Not scanned yet. The data ends at block {rangeEnd.toLocaleString()}.</div>
               ) : (
                 <div className="text-slate-500">Transparent coinbase (no shielded outputs)</div>
               )}
