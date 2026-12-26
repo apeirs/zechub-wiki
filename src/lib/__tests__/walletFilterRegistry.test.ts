@@ -70,6 +70,9 @@ describe("walletFilterRegistry", () => {
     expect(getWalletFilterDefinition("Network Upgrades", "NU8")).toContain(
       "NU8",
     );
+    expect(getWalletFilterDefinition("Network Upgrades", "NU8")).not.toMatch(
+      /not active|next planned/,
+    );
     expect(
       getWalletFilterCategoryDefinition("Network Upgrades"),
     ).toContain("network upgrades");
