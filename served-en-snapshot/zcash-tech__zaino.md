@@ -57,7 +57,7 @@ Since 0.11.0, Zaino is released from its new home at Umbriel Systems, [umbriel-s
 | 0.11.0 | December 4, 2026 | NU7 and Zebra 7 support |
 | 0.12.0 | December 16, 2026 | NU8 support. Needs zebrad 8.0.0 or Zakura 1.10.0, or later |
 
-NU8 activated on Mainnet at block 3,685,000, so run 0.12.0 or later. Version 0.11 keeps running and answering after that block, but its chain stops at the block before. Upgrade the validator first, then Zaino. The [0.12.0 release notes](https://github.com/umbriel-sys/zaino/releases/tag/zainod-0.12.0) have the steps.
+NU8 activated on Mainnet at block 3,685,000, so run 0.12.0 or later. Version 0.11 keeps running and answering after that block, but its chain stops at the block before. Upgrade the validator first, then Zaino. The [0.12.0 release notes](https://github.com/umbriel-sys/zaino/releases/tag/zainod-0.12.0) have the steps. Z3's `indexer` profile still pins Zaino 0.6.0 and Zebra 6.2.3, which don't support NU7 or NU8, so its defaults no longer follow Mainnet.
 
 ## Zaino and lightwalletd
 
@@ -126,8 +126,8 @@ Zaino exposes two kinds of network services. The gRPC service is the lightwallet
 
 ### Resources
 
-* [Zaino GitHub repository](https://github.com/zingolabs/zaino)
-* [Zaino releases](https://github.com/zingolabs/zaino/releases)
+* [Zaino GitHub repository](https://github.com/umbriel-sys/zaino)
+* [Zaino releases](https://github.com/umbriel-sys/zaino/releases)
 * [Zaino generated documentation](https://zingolabs.github.io/zaino/)
 * [Z3 deployment repository](https://github.com/ZcashFoundation/z3)
 * [Zebra documentation](https://zebra.zfnd.org/)

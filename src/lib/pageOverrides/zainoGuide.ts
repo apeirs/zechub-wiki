@@ -11,7 +11,7 @@
 const EDITS: Array<[string, string]> = [
   [
     "## Zaino and lightwalletd",
-    "## Release status\n\nSince 0.11.0, Zaino is released from its new home at Umbriel Systems, [umbriel-sys/zaino](https://github.com/umbriel-sys/zaino/releases). Earlier versions came from Zingo Labs, which announced them on the [Zcash Community Forum](https://forum.zcashcommunity.com/t/zainod-release-announcements/55845). The releases relevant to network upgrades:\n\n| Version | Date | Relevant change |\n|---|---|---|\n| 0.4.0 | June 18, 2026 | NU6.2 support, announced as full parity with lightwalletd |\n| 0.6.0 | July 13, 2026 | Full Ironwood (NU6.3) support, built on Zebra 6.0.0. Operators had to upgrade before block 3,428,143 |\n| 0.8.0 | August 14, 2026 | Mempool upgrade with vulnerability mitigations |\n| 0.11.0 | December 4, 2026 | NU7 and Zebra 7 support |\n| 0.12.0 | December 16, 2026 | NU8 support. Needs zebrad 8.0.0 or Zakura 1.10.0, or later |\n\nNU8 activated on Mainnet at block 3,685,000, so run 0.12.0 or later. Version 0.11 keeps running and answering after that block, but its chain stops at the block before. Upgrade the validator first, then Zaino. The [0.12.0 release notes](https://github.com/umbriel-sys/zaino/releases/tag/zainod-0.12.0) have the steps.\n\n## Zaino and lightwalletd",
+    "## Release status\n\nSince 0.11.0, Zaino is released from its new home at Umbriel Systems, [umbriel-sys/zaino](https://github.com/umbriel-sys/zaino/releases). Earlier versions came from Zingo Labs, which announced them on the [Zcash Community Forum](https://forum.zcashcommunity.com/t/zainod-release-announcements/55845). The releases relevant to network upgrades:\n\n| Version | Date | Relevant change |\n|---|---|---|\n| 0.4.0 | June 18, 2026 | NU6.2 support, announced as full parity with lightwalletd |\n| 0.6.0 | July 13, 2026 | Full Ironwood (NU6.3) support, built on Zebra 6.0.0. Operators had to upgrade before block 3,428,143 |\n| 0.8.0 | August 14, 2026 | Mempool upgrade with vulnerability mitigations |\n| 0.11.0 | December 4, 2026 | NU7 and Zebra 7 support |\n| 0.12.0 | December 16, 2026 | NU8 support. Needs zebrad 8.0.0 or Zakura 1.10.0, or later |\n\nNU8 activated on Mainnet at block 3,685,000, so run 0.12.0 or later. Version 0.11 keeps running and answering after that block, but its chain stops at the block before. Upgrade the validator first, then Zaino. The [0.12.0 release notes](https://github.com/umbriel-sys/zaino/releases/tag/zainod-0.12.0) have the steps. Z3's `indexer` profile still pins Zaino 0.6.0 and Zebra 6.2.3, which don't support NU7 or NU8, so its defaults no longer follow Mainnet.\n\n## Zaino and lightwalletd",
   ],
   [
     "* Zaino is active infrastructure, but operators should check the official Zaino and Z3 documentation for current deployment details before running it in production.",
@@ -32,6 +32,14 @@ const EDITS: Array<[string, string]> = [
   [
     "**Presenting planned features as already deployed.** Zaino is actively developed, so check the current release notes and docs before describing a feature as available.",
     "**Presenting planned features as already deployed.** The Zaino README describes the gRPC and JSON-RPC support as its scope. Check the current release notes and docs before describing a feature as available.",
+  ],
+  [
+    "[Zaino GitHub repository](https://github.com/zingolabs/zaino)",
+    "[Zaino GitHub repository](https://github.com/umbriel-sys/zaino)",
+  ],
+  [
+    "[Zaino releases](https://github.com/zingolabs/zaino/releases)",
+    "[Zaino releases](https://github.com/umbriel-sys/zaino/releases)",
   ],
   ["\n**Last updated:** August 2026\n", "\n"],
 ];
